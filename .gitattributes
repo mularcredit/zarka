@@ -1,0 +1,9 @@
+# Normalise text to LF in the repository; check out native on Windows.
+* text=auto
+
+# Explicitly binary — never diff or convert these
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.webp binary
+*.pdf  binary

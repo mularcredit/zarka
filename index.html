@@ -11,14 +11,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ZAR ~ KA | African Royalty Jewellery" />
   <meta property="og:description" content="Ethically sourced brass jewellery inspired by the queens who shaped Africa." />
-  <meta property="og:image" content="./jewelry/hMTIq4AyuP.jpg" />
+  <meta property="og:image" content="./jewelry/official/0004_jwns-02.jpg" />
   <meta property="og:url" content="https://zarka.co.ke/" />
   <meta property="og:site_name" content="ZAR~KA African Royalty" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ZAR ~ KA | African Royalty Jewellery" />
   <meta name="twitter:description" content="Ethically sourced brass jewellery inspired by African queens and warriors." />
-  <meta name="twitter:image" content="./jewelry/hMTIq4AyuP.jpg" />
+  <meta name="twitter:image" content="./jewelry/official/0004_jwns-02.jpg" />
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
@@ -27,9 +27,9 @@
     "name": "ZAR~KA African Royalty",
     "description": "Ethically sourced brass jewellery inspired by African queens, warriors, and powerful women.",
     "url": "https://zarka.co.ke",
-    "logo": "./jewelry/hMTIq4AyuP.jpg",
-    "address": { "@type": "PostalAddress", "addressCountry": "KE" },
-    "priceRange": "KSh 1,800 – KSh 18,500",
+    "logo": "./jewelry/zarka.png",
+    "address": { "@type": "PostalAddress", "addressCountry": "ZA" },
+    "priceRange": "R 270 – R 1,800",
     "currenciesAccepted": "KES, USD, GBP",
     "paymentAccepted": "Cash, Credit Card, M-Pesa"
   }
@@ -675,13 +675,14 @@
     .product-img-wrap {
       overflow: hidden;
       aspect-ratio: 3/4;
-      background: var(--ivory-deep);
+      background: #fff;
     }
 
     .product-img {
       width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
       transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
     }
 
@@ -938,10 +939,10 @@
 
     .queen-piece-thumb {
       width: 64px; height: 80px;
-      object-fit: cover;
-      object-position: center top;
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
       flex-shrink: 0;
-      filter: sepia(10%);
     }
 
     .queen-piece-info { flex: 1; }
@@ -998,7 +999,7 @@
     @media (max-width: 768px) {
       .queen-story { grid-template-columns: 1fr; direction: ltr; min-height: auto; }
       .queen-story.reverse { direction: ltr; }
-      .queen-story-img { height: 380px; }
+      .queen-story-img { height: auto; aspect-ratio: 4 / 5; }
       .queen-story-content { padding: 44px 28px; }
       .queen-story-content::before { display: none; }
       .queen-story-chapter { font-size: 56px; }
@@ -1006,7 +1007,6 @@
     }
 
     @media (max-width: 480px) {
-      .queen-story-img { height: 280px; }
       .queen-story-content { padding: 36px 20px; }
     }
 
@@ -1610,7 +1610,7 @@
       padding: 20px 0;
       border-bottom: 1px solid var(--grey-border);
     }
-    .cart-item-img { width: 72px; height: 90px; object-fit: cover; object-position: top; }
+    .cart-item-img { width: 72px; height: 90px; object-fit: contain; object-position: center; background: #fff; }
     .cart-item-name {
       font-family: var(--serif);
       font-size: 16px;
@@ -1772,7 +1772,23 @@
       overflow: hidden;
     }
     .modal-overlay.open .modal-box { transform: translateY(0); }
-    .modal-img { width: 100%; height: 100%; min-height: 480px; object-fit: cover; object-position: top; }
+    .modal-media { position: relative; overflow: hidden; background: #fff; }
+    .modal-img { width: 100%; height: 100%; min-height: 480px; object-fit: contain; object-position: center; background: #fff; }
+    .modal-thumbs {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      display: flex; gap: 6px; justify-content: center;
+      padding: 12px;
+    }
+    .modal-thumbs:empty { display: none; }
+    .modal-thumb {
+      width: 46px; height: 46px; padding: 2px;
+      object-fit: contain; background: var(--ivory);
+      border: 1px solid rgba(28,26,24,0.14);
+      cursor: pointer; opacity: 0.72;
+      transition: opacity 0.25s, border-color 0.25s;
+    }
+    .modal-thumb:hover { opacity: 1; }
+    .modal-thumb.active { opacity: 1; border-color: var(--gold); }
     .modal-content { padding: 48px 40px; overflow-y: auto; display: flex; flex-direction: column; }
     .modal-close {
       position: absolute;
@@ -1867,6 +1883,7 @@
     @media (max-width: 640px) {
       .modal-box { grid-template-columns: 1fr; }
       .modal-img { min-height: 260px; max-height: 300px; }
+      .modal-thumb { width: 38px; height: 38px; }
       .modal-content { padding: 28px 24px; }
       .wishlist-drawer { width: 100%; }
     }
@@ -2067,8 +2084,9 @@
     .cat-product-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
       transition: transform 0.65s cubic-bezier(0.4,0,0.2,1);
     }
 
@@ -2247,16 +2265,17 @@
     .cat-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-      filter: grayscale(30%) brightness(0.8);
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
+      filter: brightness(0.94);
       transition: transform 0.7s cubic-bezier(0.4,0,0.2,1),
                   filter 0.5s ease;
     }
 
     .cat-card:hover .cat-img {
       transform: scale(1.06);
-      filter: grayscale(0%) brightness(0.9);
+      filter: brightness(1);
     }
 
     .cat-overlay {
@@ -2787,6 +2806,8 @@
       /* Quick view modal */
       .modal-box { grid-template-columns: 1fr; max-height: 95vh; }
       .modal-img { min-height: 240px; max-height: 280px; }
+      .modal-thumbs { padding: 8px; gap: 5px; }
+      .modal-thumb { width: 34px; height: 34px; }
       .modal-content { padding: 24px 20px; }
 
       /* Category page */
@@ -2821,6 +2842,7 @@
       .cat-page-title { font-size: 32px; }
     }
   </style>
+  <link rel="stylesheet" href="./concierge/concierge.css" />
 </head>
 <body>
 
@@ -2842,7 +2864,7 @@
 
   <div class="nav-actions">
     <select class="currency-select" id="currencySelect" onchange="changeCurrency(this.value)" aria-label="Select currency">
-      <option value="KSh">KSh</option>
+      <option value="ZAR">ZAR</option>
       <option value="USD">USD</option>
       <option value="GBP">GBP</option>
       <option value="EUR">EUR</option>
@@ -2894,7 +2916,8 @@
 <section id="hero">
   <div class="hero-bg"></div>
   <img class="hero-img"
-       src="./jewelry/ChatGPT%20Image%20Jun%2012%2C%202026%2C%2003_32_51%20AM.png"
+       src="./jewelry/model/hero.jpg"
+       style="object-position:75% top;"
        alt="African queen wearing gold collar necklace, earrings and cuff"
        style="object-position: center 20%;" />
   <div class="hero-overlay"></div>
@@ -2961,72 +2984,60 @@
 
     <div class="cat-card reveal">
       <div class="cat-img-wrap">
-        <img class="cat-img" src="./jewelry/y2JP2Z7fmo.jpg" alt="Earrings" style="object-position:center 25%;" />
+        <img class="cat-img" src="./jewelry/official/0030_layer58.jpg" alt="Earrings" />
         <div class="cat-overlay"></div>
         <div class="cat-label">
           <div class="cat-name">Earrings</div>
           <div class="cat-line"></div>
-          <div class="cat-count">19 pieces</div>
+          <div class="cat-count">16 pieces</div>
         </div>
       </div>
     </div>
 
     <div class="cat-card reveal reveal-delay-1">
       <div class="cat-img-wrap">
-        <img class="cat-img" src="./jewelry/2HRoC8PvNC.jpg" alt="Necklaces" style="object-position:center 25%;" />
+        <img class="cat-img" src="./jewelry/official/0004_jwns-02.jpg" alt="Necklaces" />
         <div class="cat-overlay"></div>
         <div class="cat-label">
           <div class="cat-name">Necklaces</div>
           <div class="cat-line"></div>
-          <div class="cat-count">8 pieces</div>
+          <div class="cat-count">5 pieces</div>
         </div>
       </div>
     </div>
 
     <div class="cat-card reveal reveal-delay-2">
       <div class="cat-img-wrap">
-        <img class="cat-img" src="./jewelry/2qIqXDZsXk.jpg" alt="Bracelets & Cuffs" style="object-position:center 30%;" />
+        <img class="cat-img" src="./jewelry/official/0031_jwb-1.jpg" alt="Bracelets & Cuffs" />
         <div class="cat-overlay"></div>
         <div class="cat-label">
           <div class="cat-name">Bracelets & Cuffs</div>
           <div class="cat-line"></div>
-          <div class="cat-count">11 pieces</div>
+          <div class="cat-count">17 pieces</div>
         </div>
       </div>
     </div>
 
     <div class="cat-card reveal reveal-delay-3">
       <div class="cat-img-wrap">
-        <img class="cat-img" src="./jewelry/mzyj87mMyl.jpg" alt="Rings" style="object-position:center 20%;" />
+        <img class="cat-img" src="./jewelry/official/0051_jwr-1.jpg" alt="Rings" />
         <div class="cat-overlay"></div>
         <div class="cat-label">
           <div class="cat-name">Rings</div>
           <div class="cat-line"></div>
-          <div class="cat-count">6 pieces</div>
+          <div class="cat-count">8 pieces</div>
         </div>
       </div>
     </div>
 
     <div class="cat-card reveal reveal-delay-4">
       <div class="cat-img-wrap">
-        <img class="cat-img" src="./jewelry/Jvgi1KldIM.jpg" alt="Statement Sets" style="object-position:center 15%;" />
+        <img class="cat-img" src="./jewelry/official/0000_jwn-01.jpg" alt="Statement Sets" />
         <div class="cat-overlay"></div>
         <div class="cat-label">
           <div class="cat-name">Statement Sets</div>
           <div class="cat-line"></div>
-          <div class="cat-count">3 sets</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="cat-card reveal reveal-delay-4">
-      <div class="cat-img-wrap">
-        <img class="cat-img" src="./jewelry/NWLYyJqvW9.jpg" alt="Anklets" style="object-position:center 60%;" />
-        <div class="cat-overlay"></div>
-        <div class="cat-label">
-          <div class="cat-name">Anklets</div>
-          <div class="cat-line"></div>
-          <div class="cat-count">4 pieces</div>
+          <div class="cat-count">2 sets</div>
         </div>
       </div>
     </div>
@@ -3040,8 +3051,8 @@
 <section id="brand-story">
   <div class="story-grid">
     <div class="story-image-wrap reveal">
-      <img src="./jewelry/PJ9hg2ZOJm.jpg"
-           alt="Woman wearing Zulu beaded collar necklace"
+      <img src="./jewelry/model/story.jpg"
+           alt="Model wearing the Hammered Moon Collar"
            style="height:680px;object-fit:cover;object-position:center top;" />
       <div class="story-image-accent"></div>
     </div>
@@ -3312,64 +3323,64 @@
     <div class="product-card reveal">
       <div class="product-img-wrap">
         <img class="product-img"
-             src="./jewelry/MprKwzVLNk.jpg"
-             alt="Brass Sun Disc Cuff" />
+             src="./jewelry/official/0034_jwb-4.jpg"
+             alt="Hammered brass disc cuff" />
         <div class="product-overlay">
           <button class="product-overlay-btn">Add to Cart</button>
         </div>
       </div>
       <div class="product-info">
-        <p class="product-category">Arm Cuffs</p>
-        <p class="product-name">Amara Sun Disc Cuff</p>
-        <p class="product-price">KSh 3,800</p>
+        <p class="product-category">Bracelets & Cuffs</p>
+        <p class="product-name">Hammered Disc Cuff</p>
+        <p class="product-price">R 560</p>
       </div>
     </div>
 
     <div class="product-card reveal reveal-delay-1">
       <div class="product-img-wrap">
         <img class="product-img"
-             src="./jewelry/HFB6ujXsDt.jpg"
-             alt="Gold Chain Cuff Bracelet" />
+             src="./jewelry/official/0031_jwb-1.jpg"
+             alt="Wide brass wire bundle cuff" />
         <div class="product-overlay">
           <button class="product-overlay-btn">Add to Cart</button>
         </div>
       </div>
       <div class="product-info">
-        <p class="product-category">Bracelets</p>
-        <p class="product-name">Nzuri Chain Cuff</p>
-        <p class="product-price">KSh 2,950</p>
+        <p class="product-category">Bracelets & Cuffs</p>
+        <p class="product-name">Wire Bundle Cuff</p>
+        <p class="product-price">R 780</p>
       </div>
     </div>
 
     <div class="product-card reveal reveal-delay-2">
       <div class="product-img-wrap">
         <img class="product-img"
-             src="./jewelry/4Dy5BzbTHk.jpg"
-             alt="White and Gold Cuff Bracelet" />
+             src="./jewelry/official/0036_jwb-6.jpg"
+             alt="Brass cuff with bone marquise inlay" />
         <div class="product-overlay">
           <button class="product-overlay-btn">Add to Cart</button>
         </div>
       </div>
       <div class="product-info">
-        <p class="product-category">Bracelets</p>
-        <p class="product-name">Ivory & Gold Cuff</p>
-        <p class="product-price">KSh 4,200</p>
+        <p class="product-category">Bracelets & Cuffs</p>
+        <p class="product-name">Bone Marquise Cuff</p>
+        <p class="product-price">R 630</p>
       </div>
     </div>
 
     <div class="product-card reveal reveal-delay-3">
       <div class="product-img-wrap">
         <img class="product-img"
-             src="./jewelry/ZtU0Him9RZ.jpg"
-             alt="Brass Triangle Statement Ring" />
+             src="./jewelry/official/0051_jwr-1.jpg"
+             alt="Brass ring with Maasai beaded medallion" />
         <div class="product-overlay">
           <button class="product-overlay-btn">Add to Cart</button>
         </div>
       </div>
       <div class="product-info">
         <p class="product-category">Rings</p>
-        <p class="product-name">Pharaoh Triangle Ring</p>
-        <p class="product-price">KSh 1,800</p>
+        <p class="product-name">Maasai Medallion Ring</p>
+        <p class="product-price">R 350</p>
       </div>
     </div>
   </div>
@@ -3379,48 +3390,48 @@
     <div class="product-card tall reveal">
       <div class="product-img-wrap">
         <img class="product-img"
-             src="./jewelry/DXaBt7UhdR.jpg"
-             alt="Full Brass Geometric Jewellery Set" />
+             src="./jewelry/official/0000_jwn-01.jpg"
+             alt="Brass torque collar with matching horn drop earrings" />
         <div class="product-overlay">
           <button class="product-overlay-btn">View Full Set</button>
         </div>
       </div>
       <div class="product-info">
         <p class="product-category">Statement Sets</p>
-        <p class="product-name">Adinkra Royal Brass Set</p>
-        <p class="product-price">KSh 14,500&nbsp;&nbsp;<span style="color:var(--grey);font-size:11px;">4-piece</span></p>
+        <p class="product-name">Nyota Horn Drop Set</p>
+        <p class="product-price">R 1,400&nbsp;&nbsp;<span style="color:var(--grey);font-size:11px;">collar + earrings</span></p>
       </div>
     </div>
 
     <div class="product-card reveal reveal-delay-1">
       <div class="product-img-wrap">
         <img class="product-img"
-             src="./jewelry/iQpvQSYgIW.jpg"
-             alt="Cowrie Shell Beaded Drop Earrings" />
+             src="./jewelry/official/0030_layer58.jpg"
+             alt="Cowrie shell cluster earrings" />
         <div class="product-overlay">
           <button class="product-overlay-btn">Add to Cart</button>
         </div>
       </div>
       <div class="product-info">
         <p class="product-category">Earrings</p>
-        <p class="product-name">Cowrie Drop Earrings</p>
-        <p class="product-price">KSh 2,400</p>
+        <p class="product-name">Cowrie Cluster Earrings</p>
+        <p class="product-price">R 520</p>
       </div>
     </div>
 
     <div class="product-card reveal reveal-delay-2">
       <div class="product-img-wrap">
         <img class="product-img"
-             src="./jewelry/ARBfSZSKte-898416.jpg"
-             alt="Red Coral Stone Necklace and Earring Set" />
+             src="./jewelry/official/0004_jwns-02.jpg"
+             alt="Brass crescent collar with cowrie shell waterfall" />
         <div class="product-overlay">
           <button class="product-overlay-btn">Add to Cart</button>
         </div>
       </div>
       <div class="product-info">
-        <p class="product-category">Necklace Sets</p>
-        <p class="product-name">Crimson Earth Set</p>
-        <p class="product-price">KSh 7,600</p>
+        <p class="product-category">Necklaces</p>
+        <p class="product-name">Cowrie Waterfall Collar</p>
+        <p class="product-price">R 1,800</p>
       </div>
     </div>
   </div>
@@ -3430,64 +3441,64 @@
     <div class="product-card reveal">
       <div class="product-img-wrap">
         <img class="product-img"
-             src="./jewelry/QEKPi0Mm9K.jpg"
-             alt="Yellow Beaded Fringe Statement Necklace" />
+             src="./jewelry/official/0003_jwns-01.jpg"
+             alt="Brass collar with three rows of cowrie drops" />
         <div class="product-overlay">
           <button class="product-overlay-btn">Add to Cart</button>
         </div>
       </div>
       <div class="product-info">
-        <p class="product-category">Statement Necklaces</p>
-        <p class="product-name">Oshun Fringe Necklace</p>
-        <p class="product-price">KSh 5,200</p>
+        <p class="product-category">Necklaces</p>
+        <p class="product-name">Cowrie Cascade Collar</p>
+        <p class="product-price">R 1,250</p>
       </div>
     </div>
 
     <div class="product-card reveal reveal-delay-1">
       <div class="product-img-wrap">
         <img class="product-img"
-             src="./jewelry/RMNMNV7iUU.jpg"
-             alt="Multi-coloured beaded waterfall necklace" />
+             src="./jewelry/official/0005_jwns-03.jpg"
+             alt="Hammered brass crescent collar with cowrie fringe" />
         <div class="product-overlay">
           <button class="product-overlay-btn">Add to Cart</button>
         </div>
       </div>
       <div class="product-info">
-        <p class="product-category">Statement Necklaces</p>
-        <p class="product-name">Harvest Waterfall Necklace</p>
-        <p class="product-price">KSh 6,800</p>
+        <p class="product-category">Necklaces</p>
+        <p class="product-name">Hammered Moon Collar</p>
+        <p class="product-price">R 1,350</p>
       </div>
     </div>
 
     <div class="product-card reveal reveal-delay-2">
       <div class="product-img-wrap">
         <img class="product-img"
-             src="./jewelry/EagOoljPF6.jpg"
-             alt="Blue and white beaded fringe earrings" />
+             src="./jewelry/official/0010_jwecs-04.jpg"
+             alt="Cowrie shell sunburst ear cuff" />
         <div class="product-overlay">
           <button class="product-overlay-btn">Add to Cart</button>
         </div>
       </div>
       <div class="product-info">
         <p class="product-category">Earrings</p>
-        <p class="product-name">Indigo Rain Earrings</p>
-        <p class="product-price">KSh 2,100</p>
+        <p class="product-name">Cowrie Sunburst Ear Cuff</p>
+        <p class="product-price">R 750</p>
       </div>
     </div>
 
     <div class="product-card reveal reveal-delay-3">
       <div class="product-img-wrap">
         <img class="product-img"
-             src="./jewelry/G8jWj627uD.jpg"
-             alt="Zulu beaded wide cuff bracelet" />
+             src="./jewelry/official/0033_jwb-3.jpg"
+             alt="Brass cuff with Maasai beaded medallion" />
         <div class="product-overlay">
           <button class="product-overlay-btn">Add to Cart</button>
         </div>
       </div>
       <div class="product-info">
-        <p class="product-category">Cuff Bracelets</p>
-        <p class="product-name">Zulu Warrior Cuff</p>
-        <p class="product-price">KSh 3,500</p>
+        <p class="product-category">Bracelets & Cuffs</p>
+        <p class="product-name">Maasai Medallion Cuff</p>
+        <p class="product-price">R 600</p>
       </div>
     </div>
   </div>
@@ -3514,7 +3525,7 @@
   <!-- I. QUEEN NZINGA -->
   <div class="queen-story reveal">
     <div class="queen-story-img">
-      <img src="./jewelry/Rv4aO1Idm6.jpg" alt="Queen Nzinga" />
+      <img src="./jewelry/model/queen-nzinga.jpg" alt="Model wearing a stack of hammered brass bangles" style="object-position:center 50%;" />
       <div class="queen-story-img-overlay"></div>
       <div class="queen-story-chapter">I</div>
     </div>
@@ -3539,12 +3550,12 @@
         <p>She left that meeting with a treaty. She left her brass behind on purpose.
         So they would keep wondering what it meant.</p>
       </div>
-      <div class="queen-piece-showcase" onclick="openQuickView(97)">
-        <img class="queen-piece-thumb" src="./jewelry/aNLsGyrGjE.jpg" alt="The Nzinga Stack" />
+      <div class="queen-piece-showcase" onclick="openQuickView(31)">
+        <img class="queen-piece-thumb" src="./jewelry/official/0013_jwbb-01.jpg" alt="Brass Bangle — Pair" />
         <div class="queen-piece-info">
           <p class="queen-piece-label">The Nzinga Piece</p>
-          <p class="queen-piece-name">Four Stacked Bangles</p>
-          <p class="queen-piece-price">KSh 3,600 · Hammered brass</p>
+          <p class="queen-piece-name">Brass Bangle — Pair</p>
+          <p class="queen-piece-price">R 490 · Solid brass</p>
         </div>
         <span class="queen-piece-arrow">→</span>
       </div>
@@ -3557,7 +3568,7 @@
   <!-- II. YAA ASANTEWAA -->
   <div class="queen-story reverse reveal">
     <div class="queen-story-img">
-      <img src="./jewelry/lGGhtcAxWD.jpg" alt="Yaa Asantewaa" style="object-position:center 25%;" />
+      <img src="./jewelry/model/queen-asantewaa.jpg" alt="Model wearing the Triple Orbit Hoops" style="object-position:center 12%;" />
       <div class="queen-story-img-overlay"></div>
       <div class="queen-story-chapter">II</div>
     </div>
@@ -3582,12 +3593,12 @@
         who had gone silent and said: <em>"If you men will not fight, we women will."</em></p>
         <p>The war that followed was named for her. The gold is still theirs.</p>
       </div>
-      <div class="queen-piece-showcase" onclick="openQuickView(57)">
-        <img class="queen-piece-thumb" src="./jewelry/ABYlqBbz8Z.jpg" alt="The Asantewaa Hoops" />
+      <div class="queen-piece-showcase" onclick="openQuickView(17)">
+        <img class="queen-piece-thumb" src="./jewelry/official/0024_jweb-09.jpg" alt="Triple Orbit Hoops" />
         <div class="queen-piece-info">
           <p class="queen-piece-label">The Asantewaa Piece</p>
-          <p class="queen-piece-name">Gold Filigree Crescent Hoops</p>
-          <p class="queen-piece-price">KSh 3,000 · Gold seed beads</p>
+          <p class="queen-piece-name">Triple Orbit Hoops</p>
+          <p class="queen-piece-price">R 430 · Brass wire</p>
         </div>
         <span class="queen-piece-arrow">→</span>
       </div>
@@ -3600,7 +3611,7 @@
   <!-- III. QUEEN AMINA -->
   <div class="queen-story reveal">
     <div class="queen-story-img">
-      <img src="./jewelry/4AvVNDUK3Z.jpg" alt="Queen Amina of Zazzau" />
+      <img src="./jewelry/model/queen-amina.jpg" alt="Model wearing the Wire Bundle Cuff" style="object-position:center 55%;" />
       <div class="queen-story-img-overlay"></div>
       <div class="queen-story-chapter">III</div>
     </div>
@@ -3628,12 +3639,12 @@
         <p>She built walls around every city she captured. The walls are still
         standing. So is the brass.</p>
       </div>
-      <div class="queen-piece-showcase" onclick="openQuickView(74)">
-        <img class="queen-piece-thumb" src="./jewelry/L2MHYTh28P.jpg" alt="The Amina Pendant" />
+      <div class="queen-piece-showcase" onclick="openQuickView(24)">
+        <img class="queen-piece-thumb" src="./jewelry/official/0031_jwb-1.jpg" alt="Wire Bundle Cuff" />
         <div class="queen-piece-info">
           <p class="queen-piece-label">The Amina Piece</p>
-          <p class="queen-piece-name">Ivory Marquise Pendant</p>
-          <p class="queen-piece-price">KSh 5,200 · Brass wire &amp; resin</p>
+          <p class="queen-piece-name">Wire Bundle Cuff</p>
+          <p class="queen-piece-price">R 780 · Hand-drawn brass wire</p>
         </div>
         <span class="queen-piece-arrow">→</span>
       </div>
@@ -3646,7 +3657,7 @@
   <!-- IV. MAKEDA -->
   <div class="queen-story reverse reveal">
     <div class="queen-story-img">
-      <img src="./jewelry/KTQ7EgfaKe.jpg" alt="Makeda — Queen of Sheba" />
+      <img src="./jewelry/model/queen-makeda.jpg" alt="Model wearing the Cowrie Waterfall Collar" style="object-position:center 55%;" />
       <div class="queen-story-img-overlay"></div>
       <div class="queen-story-chapter">IV</div>
     </div>
@@ -3676,12 +3687,12 @@
         A gift — or a claim. She crossed back into Ethiopia already carrying
         the future. The collar stayed. Everything else came with her.</p>
       </div>
-      <div class="queen-piece-showcase" onclick="openQuickView(78)">
-        <img class="queen-piece-thumb" src="./jewelry/WM40D88ocp.jpg" alt="The Makeda Collar" />
+      <div class="queen-piece-showcase" onclick="openQuickView(5)">
+        <img class="queen-piece-thumb" src="./jewelry/official/0004_jwns-02.jpg" alt="Cowrie Waterfall Collar" />
         <div class="queen-piece-info">
           <p class="queen-piece-label">The Makeda Piece</p>
-          <p class="queen-piece-name">Maasai Bib Collar</p>
-          <p class="queen-piece-price">KSh 8,400 · Glass beads · Only 3 left</p>
+          <p class="queen-piece-name">Cowrie Waterfall Collar</p>
+          <p class="queen-piece-price">R 1,800 · Brass &amp; cowrie · Only 2 left</p>
         </div>
         <span class="queen-piece-arrow">→</span>
       </div>
@@ -3701,13 +3712,13 @@
     <div class="artisan-images">
       <div class="artisan-image-mosaic reveal">
         <img class="mosaic-tall"
-             src="./jewelry/I47UAEK5b5.jpg"
-             alt="Artisan beaded necklace craftsmanship"
-             style="grid-row:1/3;object-fit:cover;height:100%;" />
-        <img src="./jewelry/nuaNGznNhT.jpg"
-             alt="Brass ring detail" style="object-fit:cover;height:260px;" />
-        <img src="./jewelry/nZ0hbbFRBh.jpg"
-             alt="Brass cuff detail" style="object-fit:cover;height:260px;" />
+             src="./jewelry/model/artisan-detail.jpg"
+             alt="Hand-plaited copper cuff worn at the wrist"
+             style="grid-row:1/3;object-fit:cover;object-position:55% center;height:100%;" />
+        <img src="./jewelry/official/0054_jwr-4.jpg"
+             alt="Double spiral brass ring detail" style="object-fit:contain;background:#fff;height:260px;" />
+        <img src="./jewelry/official/0047_jwbb-5.jpg"
+             alt="Hand-plaited copper cuff detail" style="object-fit:contain;background:#fff;height:260px;" />
       </div>
     </div>
 
@@ -3811,21 +3822,24 @@
         <p>Endangered beadwork and metalwork techniques documented, taught, and kept alive through our artisan school programme.</p>
       </div>
       <div class="impact-stat-card reveal reveal-delay-2">
-        <h3>KSh 4M</h3>
+        <h3>R 570K</h3>
         <h4>Reinvested Annually</h4>
         <p>10% of every sale flows directly back to artisan communities — funding workshops, tools, healthcare, and apprenticeships.</p>
       </div>
     </div>
 
     <div class="impact-image-row">
-      <img src="./jewelry/MdA5umY8wk.jpg"
-           alt="Woman in profile wearing blue beaded earrings"
+      <img src="./jewelry/model/impact-1.jpg"
+           alt="Model wearing the Cowrie Sunburst Ear Cuff"
+           style="object-position:center 25%;"
            class="reveal" />
-      <img src="./jewelry/0Y8ro71y3g-457715.jpg"
-           alt="Woman wearing African jewellery"
+      <img src="./jewelry/model/impact-2.jpg"
+           alt="Model wearing the Maasai Medallion Cuff"
+           style="object-position:center 30%;"
            class="reveal reveal-delay-1" />
-      <img src="./jewelry/G049dwFboz.jpg"
-           alt="Woman with yellow fringe necklace"
+      <img src="./jewelry/model/impact-3.jpg"
+           alt="Model wearing the Bone Spear Earrings"
+           style="object-position:center 20%;"
            class="reveal reveal-delay-2" />
     </div>
   </div>
@@ -3837,8 +3851,9 @@
 <section id="final-cta">
   <div class="cta-bg"></div>
   <img class="cta-img"
-       src="./jewelry/Pg1CULHhvl.jpg"
-       alt="African queen wearing ceremonial beaded collar" />
+       src="./jewelry/model/cta.jpg"
+       alt="Model wearing the Nyota Horn Drop Set"
+       style="object-position:72% center;" />
   <div class="cta-overlay"></div>
 
   <div class="cta-content">
@@ -3895,7 +3910,6 @@
           <li><a href="#">Earrings</a></li>
           <li><a href="#">Bracelets & Cuffs</a></li>
           <li><a href="#">Rings</a></li>
-          <li><a href="#">Anklets</a></li>
           <li><a href="#">Gift Sets</a></li>
         </ul>
       </div>
@@ -4189,7 +4203,7 @@
   <div class="cart-footer" id="cartFooter" style="display:none;">
     <div class="cart-subtotal">
       <span>Subtotal</span>
-      <span id="cartSubtotal">KSh 0</span>
+      <span id="cartSubtotal">R 0</span>
     </div>
     <p class="cart-note">Shipping calculated at checkout</p>
     <button class="cart-checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
@@ -4222,7 +4236,10 @@
 <div class="modal-overlay" id="quickViewOverlay" onclick="closeQuickView(event)">
   <div class="modal-box" id="quickViewBox" style="position:relative;">
     <button class="modal-close" onclick="closeQuickView(null)" aria-label="Close">×</button>
-    <img id="qvImg" class="modal-img" src="" alt="" />
+    <div class="modal-media">
+      <img id="qvImg" class="modal-img" src="" alt="" />
+      <div class="modal-thumbs" id="qvThumbs"></div>
+    </div>
     <div class="modal-content">
       <p class="modal-category" id="qvCategory"></p>
       <h3 class="modal-name" id="qvName"></h3>
@@ -4248,155 +4265,87 @@
      SCRIPTS
 ════════════════════════════════════════ -->
 <script>
-/* ── PRODUCT CATALOGUE ──────────────────────────────── */
+/* ── PRODUCT CATALOGUE ──────────────────────────────────
+   Official ZAR~KA studio photography — THEPRODUCT, 2026.
+   Every `img` / `imgs` path resolves to ./jewelry/official/.
+──────────────────────────────────────────────────────── */
 const PRODUCTS = [
-  /* ── EARRINGS ──────────────────────────────────────────── */
-  { id:1,  name:'Spiral Gold Disc Earrings',    category:'Earrings', price:3600, img:'ix6h5p_png_93c5e9a2-8e22-4027-bef4-1d9ab238c4a4.png', badge:'new',        stock:6,  desc:'Large spiral disc earrings in polished gold — a modern echo of ancient sun worship. Statement without effort.', material:'Gold-plated brass', care:'Avoid moisture. Store in pouch.' },
-  { id:2,  name:'Cowrie Drop Earrings',         category:'Earrings', price:2400, img:'iQpvQSYgIW.jpg',         badge:'',           stock:18, desc:'Hand-strung cowrie shells in a beaded teardrop. Cowrie shells have been currency, crown, and ceremony for 3,000 years.', material:'Cowrie shells, seed beads', care:'Keep dry. Re-string if needed.' },
-  { id:3,  name:'Indigo Rain Earrings',         category:'Earrings', price:2100, img:'EagOoljPF6.jpg',         badge:'',           stock:22, desc:'Blue and ivory beads form cascading fringe. Worn at the shoulder, they move like water.', material:'Seed beads, silver hooks', care:'Keep dry.' },
-  { id:4,  name:'Oro Cross Hoops',              category:'Earrings', price:2800, img:'lyXR5i5il4.jpg',         badge:'bestseller', stock:13, desc:'Double beaded hoops with a cross detail in warm gold seed beads. Effortless. Every occasion.', material:'Gold seed beads, silver hooks', care:'Keep dry.' },
-  { id:5,  name:'Midnight Rain Earrings',       category:'Earrings', price:2600, img:'BwOunsRw7m.jpg',         badge:'',           stock:17, desc:'Black and silver beaded fringe — long, dramatic, movement-led. For the woman who enters a room before she does.', material:'Seed beads, silver hooks', care:'Hang to store.' },
-  { id:6,  name:'Crystal Triangle Studs',       category:'Earrings', price:1900, img:'wYh1UvUU1W.jpg',         badge:'new',        stock:24, desc:'Pavé crystal set in a triangular base — catches light the way a queen enters a room.', material:'Crystal, gold-plated setting', care:'Avoid water.' },
-  { id:7,  name:'Silver Dome Earrings',         category:'Earrings', price:2200, img:'CyjU9p7ZAS.jpg',         badge:'',           stock:19, desc:'Brushed silver dome with thin gold wrap. The contrast of cool and warm — composed and commanding.', material:'Silver, gold-tone wrap', care:'Store separately.' },
-  { id:8,  name:'Fringe Waterfall Earrings',    category:'Earrings', price:3100, img:'Su8joNTPab.jpg',         badge:'bestseller', stock:10, desc:'Long multi-coloured fringe that moves with every step. Inspired by Maasai warrior adornment.', material:'Seed beads, silver hooks', care:'Hang to store.' },
-  { id:9,  name:'Gold Ball Dome Studs',         category:'Earrings', price:2000, img:'cCOYLQoRiC.jpg',         badge:'',           stock:20, desc:'Polished gold hemisphere — the original statement stud. Worn by queens and warriors across every era.', material:'Gold-plated brass', care:'Store in pouch.' },
-  { id:10, name:'Classic Gold Hoops',           category:'Earrings', price:2300, img:'ditQlsR9NR.jpg',         badge:'',           stock:15, desc:'Clean gold teardrop hoops in a thick gauge. A foundational piece for every ZAR~KA wardrobe.', material:'Gold-plated brass', care:'Store flat.' },
-  { id:11, name:'Oversized Thin Hoops',         category:'Earrings', price:2500, img:'AVZoFkDzqc.jpg',         badge:'bestseller', stock:16, desc:'Large-diameter flat gold hoops — architectural, bold, and effortlessly editorial.', material:'Gold-plated brass', care:'Store flat. Avoid bending.' },
-  { id:12, name:'Black Lace Hoops',             category:'Earrings', price:2700, img:'Rv4aO1Idm6.jpg',         badge:'new',        stock:11, desc:'Black woven beadwork formed into a crescent moon hoop. Intricate pattern, quiet drama.', material:'Black seed beads, wire frame', care:'Keep dry. Handle gently.' },
-  { id:13, name:'Hammered Disc Studs',          category:'Earrings', price:1800, img:'NW3fAiRw24.jpg',         badge:'',           stock:25, desc:'Flat hammered gold disc — the texture of African metalwork reduced to its purest form.', material:'Hammered brass', care:'Wipe clean.' },
-  { id:14, name:'Maasai Sun Disc — Red',        category:'Earrings', price:2900, img:'msZ6vxoQml.jpg',         badge:'bestseller', stock:9,  desc:'Double-disc drop earring in red and multicolour Maasai beadwork. Sacred geometry made wearable.', material:'Glass seed beads, wire', care:'Hang to store.' },
-  { id:15, name:'Maasai Sun Disc — Black',      category:'Earrings', price:2900, img:'h0BS3d4h6H.jpg',         badge:'',           stock:8,  desc:'Double-disc drop in black and white Maasai beadwork. A monochrome study in precision and power.', material:'Glass seed beads, wire', care:'Hang to store.' },
-  { id:16, name:'Gold Oval Statement Stud',     category:'Earrings', price:2400, img:'pwLDHqTLJD.jpg',         badge:'',           stock:14, desc:'A large smooth oval disc in satin brass. Minimal, commanding, unapologetic.', material:'Brushed brass', care:'Store in pouch.' },
-  { id:17, name:'Nautilus Swirl Earring',       category:'Earrings', price:3400, img:'y2JP2Z7fmo.jpg',         badge:'new',        stock:7,  desc:'Gold nautilus spiral — the golden ratio worn on your ear. Architecture and nature in one piece.', material:'Gold-plated brass', care:'Store carefully. Avoid pressure.' },
-  { id:18, name:'Spiral Shell Statement',       category:'Earrings', price:3800, img:'nZ0hbbFRBh.jpg',         badge:'new',        stock:5,  desc:'A large etched brass shell earring. Each ridge is hand-tooled. No two are identical.', material:'Hand-etched brass', care:'Wipe clean. Store in pouch.' },
-  { id:19, name:'Globe Dome Earrings',          category:'Earrings', price:2100, img:'pcL8Z0V0yL.jpg',         badge:'',           stock:18, desc:'Smooth hammered globe stud in warm gold. Worn with the collar necklace, a complete statement.', material:'Hammered brass', care:'Store in pouch.' },
-  { id:52, name:'Gold Pebble Teardrop Stud',    category:'Earrings', price:2200, img:'0au83ea7Z8.jpg',         badge:'',           stock:20, desc:'A smooth liquid gold teardrop — the simplest shape, the most powerful effect. Goes with everything.', material:'Gold-plated brass', care:'Store in pouch.' },
-  { id:53, name:'Africa Star Amber Hoops',      category:'Earrings', price:3200, img:'1jdmiaTLYL.jpg',         badge:'new',        stock:9,  desc:'Amber beaded hoop framing a brass Africa continent star pendant. Your home, your halo.', material:'Amber seed beads, brass pendant', care:'Hang to store.' },
-  { id:54, name:'Twisted Ribbed Gold Hoops',    category:'Earrings', price:2600, img:'1rlpee5_jpg.jpg',        badge:'',           stock:14, desc:'Medium gold hoops twisted with ribbed texture — somewhere between classic and sculptural.', material:'Gold-plated brass', care:'Store flat.' },
-  { id:55, name:'Gold Paperclip Drop',          category:'Earrings', price:2800, img:'27204_5.jpg',            badge:'new',        stock:12, desc:'A minimalist gold bar and open oval loop — architectural precision for the understated queen.', material:'Gold-plated brass', care:'Store flat.' },
-  { id:56, name:'Ivory Disc Loop Earring',      category:'Earrings', price:2500, img:'6ujkP7JPNF.jpg',         badge:'',           stock:16, desc:'White disc stud with a suspended open gold teardrop loop beneath. Contrast. Balance. Intention.', material:'Resin disc, gold-plated brass', care:'Avoid water.' },
-  { id:57, name:'Gold Filigree Crescent Hoops', category:'Earrings', price:3000, img:'ABYlqBbz8Z.jpg',         badge:'bestseller', stock:11, desc:'Wide crescent hoop in gold filigree beadwork. The craftsmanship is the statement.', material:'Gold seed beads, wire frame', care:'Hang to store.' },
-  { id:58, name:'Pearl Bar Drop Earrings',      category:'Earrings', price:2900, img:'D5ZnwTObOz.jpg',         badge:'new',        stock:13, desc:'White enamel bar stud with a freshwater pearl drop. For the woman who keeps it quiet and keeps it perfect.', material:'White enamel, freshwater pearl, gold setting', care:'Keep dry. Handle gently.' },
-  { id:59, name:'Maasai Blue Double Disc',      category:'Earrings', price:3100, img:'DOSVsKWfrK.jpg',         badge:'',           stock:10, desc:'Two concentric circles in sky blue and rainbow Maasai beadwork. Worn by women who carry the sky with them.', material:'Glass seed beads, wire frame', care:'Hang to store.' },
-  { id:60, name:'Gold Twisted Knot Stud',       category:'Earrings', price:2400, img:'Iyt47NCDlL.jpg',         badge:'',           stock:17, desc:'Polished gold ball knot — an eternal loop, no beginning no end. Sacred geometry you wear.', material:'Gold-plated brass', care:'Store in pouch.' },
-  { id:61, name:'Pan-African Hoop Earrings',    category:'Earrings', price:3200, img:'KxRtdNJGBQ.jpg',         badge:'bestseller', stock:8,  desc:'Beaded crescent hoop in red, gold, black and green — the Pan-African palette on your ears.', material:'Glass seed beads, silver hooks', care:'Hang to store.' },
-  { id:62, name:'Amber Beaded Double Hoop',     category:'Earrings', price:2700, img:'5y6eAAnuN5.jpg',         badge:'',           stock:14, desc:'Two amber/gold beaded hoops suspended as one — movement in every turn of the head.', material:'Gold seed beads, silver hooks', care:'Keep dry.' },
-  { id:63, name:'Maasai Rainbow Disc Hoops',    category:'Earrings', price:3000, img:'LxxywEEU3N.jpg',         badge:'new',        stock:9,  desc:'Chunky beaded hoop in the full Maasai rainbow. Worn by Nairobi women. Worn by the continent.', material:'Glass seed beads, silver hooks', care:'Hang to store.' },
-  { id:64, name:'Concentric Spiral Hoops',      category:'Earrings', price:3400, img:'5Zb2ZXucOU.jpg',         badge:'new',        stock:7,  desc:'Brass concentric spiral hoop with a lined disc centre. Solar symbolism in jewellery form.', material:'Brass', care:'Wipe clean. Store in pouch.' },
-  { id:65, name:'Black Beaded Double Hoop',     category:'Earrings', price:2600, img:'QuzVyi52oF.jpg',         badge:'',           stock:12, desc:'Black and multicolour double beaded hoop with charm drops. Dramatic. Deliberate. Unmissable.', material:'Glass seed beads, silver hooks', care:'Hang to store.' },
-  { id:66, name:'Pink & Gold Flame Stud',       category:'Earrings', price:2800, img:'UsCozoYuZs-296729.jpg',  badge:'new',        stock:10, desc:'Duochrome flame — half polished gold, half blush enamel. For when you want warmth and edge.', material:'Enamel, gold-plated brass', care:'Avoid water.' },
-  { id:67, name:'Gold Fan Earring',             category:'Earrings', price:3200, img:'V3sYeDZrjs.jpg',         badge:'bestseller', stock:8,  desc:'A ribbed half-moon fan in hammered brass on a long gold hook. Bold minimalism.', material:'Hammered brass, gold wire hook', care:'Store flat.' },
-  { id:68, name:'Maasai Cowrie Teardrop',       category:'Earrings', price:2900, img:'XY4Dy4IJ3s.jpg',         badge:'',           stock:11, desc:'Blue Maasai beaded teardrop with a cowrie shell at its heart. The ocean, the earth, the tradition.', material:'Glass seed beads, cowrie shell, silver hooks', care:'Keep dry.' },
-  { id:69, name:'Crystal Triple Hoop Drop',     category:'Earrings', price:2700, img:'XXAAo9EGBE.jpg',         badge:'new',        stock:13, desc:'Three concentric crystal bead hoops suspended from one point. Barely-there shimmer that moves.', material:'Crystal seed beads, silver hooks', care:'Keep dry.' },
-  { id:70, name:'Step Pyramid Earrings',        category:'Earrings', price:3100, img:'Xy1ARownPW.jpg',         badge:'',           stock:9,  desc:'Ascending gold bars — a staircase earring that references pyramid architecture. Worn by women going up.', material:'Brass', care:'Store flat.' },
+  /* ── STATEMENT SETS ────────────────────────────────────── */
+  { id:1,  name:'Nyota Horn Drop Set',          category:'Statement Sets', price:1400, img:'official/0000_jwn-01.jpg', badge:'bestseller', stock:4,  desc:'A hand-forged brass wire torque worn with its matching drop earrings — etched brass leaves, ribbed horn discs, and a long horn spear. Sold as one set, made to be worn as one statement.', material:'Hand-forged brass, natural horn', care:'Wipe with a dry cloth. Keep horn away from water and perfume.' },
+  { id:2,  name:'Nyota Bone Drop Set',          category:'Statement Sets', price:1400, img:'official/0001_jwn-02.jpg', badge:'new',        stock:3,  desc:'The Nyota set in bleached bone — the same brass torque and etched drops, rendered in ivory white. Ceremonial, luminous, impossible to overlook.', material:'Hand-forged brass, bleached bone', care:'Wipe with a dry cloth. Keep bone dry.' },
 
   /* ── NECKLACES ─────────────────────────────────────────── */
-  { id:20, name:'Oshun Fringe Necklace',        category:'Necklaces', price:5200, img:'QEKPi0Mm9K.jpg',         badge:'new',        stock:7,  desc:'A cascade of yellow beads that moves with every step. Named for Oshun, orisha of rivers, beauty, and prosperity.', material:'Glass seed beads', care:'Hang to store. Avoid tangles.' },
-  { id:21, name:'Harvest Waterfall Necklace',   category:'Necklaces', price:6800, img:'RMNMNV7iUU.jpg',         badge:'',           stock:6,  desc:'Hundreds of glass beads in the colours of harvest — a celebration of African beadwork traditions.', material:'Glass seed beads, wire', care:'Hang to store. Avoid tangles.' },
-  { id:22, name:'White Pearl Fringe Necklace',  category:'Necklaces', price:5800, img:'GZpgdKXU44.jpg',         badge:'new',        stock:4,  desc:'White pearl beads cascade from a classic collar. Clean and ceremonial.', material:'Pearl beads, seed beads', care:'Keep dry. Store flat.' },
-  { id:23, name:'Crimson Earth Necklace',       category:'Necklaces', price:5400, img:'ARBfSZSKte-898416.jpg',  badge:'',           stock:9,  desc:'Double-strand red coral chip necklace. Earth-toned and elemental — the colour of ceremony.', material:'Natural coral chips, brass hooks', care:'Avoid water. Store wrapped.' },
-  { id:24, name:'Zulu Beaded Collar',           category:'Necklaces', price:7200, img:'KTQ7EgfaKe.jpg',         badge:'bestseller', stock:5,  desc:'Wide ceremonial collar in classic Zulu beadwork. Each colour carries meaning — this is not decoration, it is declaration.', material:'Glass seed beads, canvas backing', care:'Keep dry. Store flat.' },
-  { id:25, name:'Kenya Heritage Pendant',       category:'Necklaces', price:3800, img:'nZ3CyPWQYi.jpg',         badge:'new',        stock:12, desc:'Multicolour beaded strand with a horn pendant. Red, black, green, white — the colours of earth, people, land, peace.', material:'Seed beads, natural horn', care:'Keep dry. Handle pendant with care.' },
-  { id:26, name:'Zebra Horn Pendant',           category:'Necklaces', price:4200, img:'2HRoC8PvNC.jpg',         badge:'',           stock:8,  desc:'Black and white Maasai beaded chain holding a wrapped horn pendant. Ancestral and eternal.', material:'Seed beads, natural horn, wire', care:'Avoid water. Store wrapped.' },
-  { id:27, name:'Turquoise Chip Necklace',      category:'Necklaces', price:4600, img:'ddINyxf0Rs-464207.jpg',  badge:'',           stock:10, desc:'Long double-strand turquoise chip stone necklace. The colour of sky and sea — worn by Egyptian queens.', material:'Natural turquoise chips, clasp', care:'Avoid water. Store separately.' },
-  { id:71, name:'Blue Ankara Cowrie Choker',    category:'Necklaces', price:3600, img:'APMtptNv6Z.jpg',         badge:'new',        stock:14, desc:'Royal blue Ankara print choker with a gold chain and double cowrie pendant. African fabric, African symbol, African woman.', material:'Ankara fabric, gold chain, cowrie shells', care:'Keep dry. Store flat.' },
-  { id:72, name:'Kente Cowrie Choker',          category:'Necklaces', price:3600, img:'4R5A9WU9rI.jpg',         badge:'',           stock:10, desc:'Red and gold kente-print choker with cowrie shell pendant chain. Royalty is in the fabric.', material:'Kente fabric, cowrie shells, gold chain', care:'Keep dry.' },
-  { id:73, name:'Grey Diamond Choker',          category:'Necklaces', price:3600, img:'H56bxiwjhT.jpg',         badge:'',           stock:12, desc:'Grey diamond-pattern fabric choker with twin cowrie drops. Quiet, precise, powerful.', material:'Patterned fabric, cowrie shells, gold chain', care:'Keep dry.' },
-  { id:74, name:'Ivory Marquise Pendant',       category:'Necklaces', price:5200, img:'L2MHYTh28P.jpg',         badge:'bestseller', stock:7,  desc:'Gold wire torque choker suspending a large ivory marquise pendant. Sculptural luxury — worn with nothing else.', material:'Brass wire, resin ivory pendant', care:'Store flat. Avoid bending wire.' },
-  { id:75, name:'Silver Pearl Choker',          category:'Necklaces', price:4800, img:'C7nBHCLu5P.jpg',         badge:'',           stock:8,  desc:'Double-strand silver-grey pearl choker. The grey pearl — underrated, unmatched, unforgettable.', material:'Grey pearls, clasp', care:'Keep dry. Store wrapped.' },
-  { id:76, name:'Large Pearl Gold Clasp',       category:'Necklaces', price:5600, img:'QyNgOOvsRF.jpg',         badge:'new',        stock:6,  desc:'Oversized white pearls graduating around a gold sculptural clasp centrepiece. Inheritance in jewellery form.', material:'Large faux pearls, gold clasp', care:'Store wrapped. Keep dry.' },
-  { id:77, name:'Spiral Orbit Necklace',        category:'Necklaces', price:6800, img:'ReEWIWgCLe.jpg',         badge:'new',        stock:4,  desc:'Brass concentric oval pendant on a rigid gold wire collar. The universe orbiting your chest.', material:'Brass, gold wire', care:'Store flat. Polish with brass cloth.' },
-  { id:78, name:'Maasai Bib Collar',            category:'Necklaces', price:8400, img:'WM40D88ocp.jpg',         badge:'bestseller', stock:3,  desc:'Wide Maasai beaded bib collar in cobalt blue, red, yellow and white. The grandest piece in the collection.', material:'Glass seed beads, wire frame, canvas', care:'Store flat. Keep dry.' },
-  { id:79, name:'Rainbow Ankara Choker',        category:'Necklaces', price:3400, img:'PWcL8i7Exh.jpg',         badge:'',           stock:11, desc:'Multicolour Ankara patchwork fabric choker with a single cowrie drop. Every colour a story.', material:'Ankara fabric, cowrie shell, gold chain', care:'Keep dry.' },
-  { id:80, name:'Rose Oval Bead Necklace',      category:'Necklaces', price:4200, img:'VK57V9YdeV-462128.jpg',  badge:'new',        stock:9,  desc:'Rose quartz-tone oval beads in a long single strand. Delicate warmth. Feminine power.', material:'Blush glass beads, gold clasp', care:'Handle with care. Store wrapped.' },
+  { id:3,  name:'Triple Wire Torque Collar',    category:'Necklaces', price:750, img:'official/0002_jwn-03.jpg', badge:'',           stock:9,  desc:'Three hand-drawn brass wires held in one open collar. No clasp, no pendant, no apology — the whole piece is the line it draws on the neck.', material:'Hand-drawn brass wire', care:'Store flat. Do not bend the wire out of shape.' },
+  { id:4,  name:'Cowrie Cascade Collar',        category:'Necklaces', price:1250, img:'official/0003_jwns-01.jpg', badge:'bestseller', stock:5,  desc:'Three descending rows of cowrie shells, each wire-wrapped by hand and hung from a brass wire collar. Cowrie was currency across this continent for three thousand years.', material:'Brass wire, natural cowrie shells', care:'Keep dry. Store flat to protect the drops.' },
+  { id:5,  name:'Cowrie Waterfall Collar',      category:'Necklaces', price:1800, img:'official/0004_jwns-02.jpg', badge:'new',       stock:2,  desc:'Seven brass strands gathered into a crescent, releasing a full waterfall of wire-wrapped cowrie. The grandest piece in the collection — roughly forty hours of hand work.', material:'Brass wire, natural cowrie shells', care:'Store flat and alone. Keep dry.' },
+  { id:6,  name:'Hammered Moon Collar',         category:'Necklaces', price:1350, img:'official/0005_jwns-03.jpg', badge:'bestseller', stock:4,  desc:'A solid brass crescent, hammered by hand until the surface holds light like water, finished with a fringe of cowrie. Worn alone, always.', material:'Hand-hammered brass, cowrie shells', care:'Polish with a brass cloth. Keep dry.' },
+  { id:7,  name:'Cowrie Line Collar',           category:'Necklaces', price:1100, img:'official/0006_jwns-04.jpg', badge:'',           stock:6,  desc:'Six brass wires open at the throat, with a single line of cowrie threaded along the lowest strand. Quieter than the Cascade — and no less deliberate.', material:'Brass wire, natural cowrie shells', care:'Store flat. Keep dry.' },
+
+  /* ── EARRINGS ──────────────────────────────────────────── */
+  { id:8,  name:'Cowrie Petal Ear Cuff',        category:'Earrings', price:650, img:'official/0007_jwecs-01.jpg', imgs:['official/0007_jwecs-01.jpg','official/0008_jwecs-02.jpg','official/0009_jwecs-03.jpg'], badge:'new',        stock:6,  desc:'Six marquise brass petals, each cradling a cowrie shell, coiled onto a wrapped ear cuff. No piercing required — it holds itself.', material:'Coiled brass wire, natural cowrie shells', care:'Handle gently. Keep dry.' },
+  { id:9,  name:'Cowrie Sunburst Ear Cuff',     category:'Earrings', price:750, img:'official/0010_jwecs-04.jpg', imgs:['official/0010_jwecs-04.jpg','official/0011_jwecs-05.jpg'], badge:'bestseller', stock:4,  desc:'Eighteen twisted brass spokes radiating from a wrapped cuff, each tipped with a cowrie. A sun worn on the ear — the single most photographed piece we make.', material:'Twisted brass wire, natural cowrie shells', care:'Store in the pouch provided. Keep dry.' },
+  { id:10, name:'Cowrie Halo Ear Cuff',         category:'Earrings', price:780, img:'official/0012_jwecs-06.jpg', badge:'new',        stock:3,  desc:'The fullest of the cuffs — a complete halo of cowrie on twisted brass, clipped rather than coiled so it sits high on the ear.', material:'Twisted brass wire, natural cowrie shells', care:'Store flat. Keep dry.' },
+  { id:11, name:'Bone Spear Earrings',          category:'Earrings', price:490, img:'official/0014_jweb-01.jpg', imgs:['official/0014_jweb-01.jpg','official/0016_layer57.jpg'], badge:'bestseller', stock:8,  desc:'A long ribbed bone spear capped with a hand-coiled brass spiral. Weightless on the ear, unmissable in a room.', material:'Carved bone, brass wire', care:'Keep dry. Hang to store.' },
+  { id:12, name:'Horn Quill Earrings',          category:'Earrings', price:420, img:'official/0015_jweb-02.jpg', badge:'',           stock:11, desc:'Polished horn tapered to a fine point, socketed into a brass cone on a hand-bent hook. The whole earring is one clean line.', material:'Polished horn, brass', care:'Keep dry. Store hanging.' },
+  { id:13, name:'Etched Oval Drop Earrings',    category:'Earrings', price:370, img:'official/0017_jweb-02.jpg', imgs:['official/0017_jweb-02.jpg','official/0019_jweb-04.jpg'], badge:'',           stock:14, desc:'Cast brass ovals carved with concentric rings — the growth lines of a tree, the ripple of water, whichever you need that day.', material:'Cast brass', care:'Wipe clean with a dry cloth.' },
+  { id:14, name:'Brass Cowrie Studs',           category:'Earrings', price:320, img:'official/0018_jweb-03.jpg', badge:'bestseller', stock:20, desc:'The cowrie shell cast solid in brass and set on a post. The everyday piece — the one that never comes off.', material:'Cast brass', care:'Wipe clean. Avoid perfume.' },
+  { id:15, name:'Cowrie Bar Threaders',         category:'Earrings', price:350, img:'official/0020_jweb-05.jpg', badge:'',           stock:15, desc:'A cast brass cowrie threaded onto a straight brass bar that slides through the lobe. Sculptural from the front, invisible from behind.', material:'Cast brass', care:'Wipe clean.' },
+  { id:16, name:'Framed Cowrie Studs',          category:'Earrings', price:360, img:'official/0021_jweb-06.jpg', imgs:['official/0021_jweb-06.jpg','official/0022_jweb-07.jpg','official/0023_jweb-08.jpg'], badge:'',           stock:18, desc:'A real cowrie shell set into a braided brass bezel. Every shell is different, so every pair is.', material:'Natural cowrie shell, braided brass', care:'Keep dry. Handle gently.' },
+  { id:17, name:'Triple Orbit Hoops',           category:'Earrings', price:430, img:'official/0024_jweb-09.jpg', badge:'',           stock:12, desc:'Three brass hoops of graduating size hung from one point — they shift and separate as you move.', material:'Brass wire', care:'Store flat. Avoid bending.' },
+  { id:18, name:'Cowrie Bloom Hoops',           category:'Earrings', price:460, img:'official/0025_jweb-10.jpg', badge:'new',        stock:9,  desc:'Eight cowrie shells wire-wrapped around a brass ring until the hoop becomes a flower. Light, loud, and entirely hand-bound.', material:'Brass wire, natural cowrie shells', care:'Keep dry. Hang to store.' },
+  { id:19, name:'Ebony Leaf Hoops',             category:'Earrings', price:440, img:'official/0026_jweb-11.jpg', badge:'',           stock:10, desc:'A large fine brass hoop suspending a single blackened marquise leaf at its centre. Contrast, held in balance.', material:'Brass wire, blackened bone inlay', care:'Store flat. Keep dry.' },
+  { id:20, name:'Cowrie Teardrop Hoops',        category:'Earrings', price:470, img:'official/0027_jweb-12.jpg', badge:'bestseller', stock:7,  desc:'A hammered brass teardrop with a cowrie shell seated at its base — the shape of a seed, the shape of a beginning.', material:'Hammered brass, natural cowrie shell', care:'Keep dry. Store flat.' },
+  { id:21, name:'Brass Leaf Outline Earrings',  category:'Earrings', price:270, img:'official/0028_jweb-13.jpg', badge:'',           stock:22, desc:'The outline of a leaf in fine brass wire on a hand-bent hook. The smallest piece in the collection and the easiest to live in.', material:'Brass wire', care:'Store flat.' },
+  { id:22, name:'Twin Cowrie Drop Earrings',    category:'Earrings', price:390, img:'official/0029_jweb-14.jpg', badge:'new',        stock:13, desc:'A natural cowrie above a cast brass cowrie — the shell and its own reflection in metal, hung one from the other.', material:'Natural cowrie shell, cast brass', care:'Keep dry.' },
+  { id:23, name:'Cowrie Cluster Earrings',      category:'Earrings', price:520, img:'official/0030_layer58.jpg', badge:'bestseller', stock:6,  desc:'A spiralled brass disc releasing a heavy cluster of cowrie that moves and knocks softly as you walk. Ceremonial weight, everyday wearability.', material:'Cast brass, natural cowrie shells', care:'Hang to store. Keep dry.' },
 
   /* ── BRACELETS & CUFFS ─────────────────────────────────── */
-  { id:28, name:'Amara Sun Disc Cuff',          category:'Bracelets & Cuffs', price:3800, img:'MprKwzVLNk.jpg',    badge:'bestseller', stock:8,  desc:'A hammered brass disc meets a clean bar — architectural and timeless.', material:'Ethically sourced brass', care:'Wipe with dry cloth. Avoid moisture.' },
-  { id:29, name:'Nzuri Chain Cuff',             category:'Bracelets & Cuffs', price:2950, img:'HFB6ujXsDt.jpg',    badge:'',           stock:14, desc:'Minimal brass cuff with a delicate chain drop. Clean lines for the woman who lets her presence speak.', material:'Brass, gold-plated chain', care:'Store flat. Avoid perfume contact.' },
-  { id:30, name:'Ivory & Gold Cuff',            category:'Bracelets & Cuffs', price:4200, img:'4Dy5BzbTHk.jpg',    badge:'new',        stock:5,  desc:'Creamy resin meets a bold brass diagonal inlay. A study in quiet contrast.', material:'Resin, brass inlay', care:'Handle with care. Keep dry.' },
-  { id:31, name:'Zulu Warrior Cuff',            category:'Bracelets & Cuffs', price:3500, img:'G8jWj627uD.jpg',    badge:'bestseller', stock:11, desc:'Wide Zulu beadwork cuff in monochrome chevron. Ask us what your pattern says.', material:'Glass beads on canvas', care:'Keep dry. Do not bend.' },
-  { id:32, name:'Wide Hammered Gold Cuff',      category:'Bracelets & Cuffs', price:5800, img:'TsitcTioYI.jpg',    badge:'new',        stock:6,  desc:'Broad hammered gold-tone cuff — sculptural, bold, an arm piece that arrives before you do.', material:'Gold-plated brass', care:'Wipe clean. Store in pouch.' },
-  { id:33, name:'Blue Enamel Gold Cuff',        category:'Bracelets & Cuffs', price:6200, img:'JJ2NPO6AqM.jpg',    badge:'new',        stock:4,  desc:'Three-band blue enamel cuff in gold trim. The ocean at your wrist.', material:'Enamel on brass, gold trim', care:'Avoid impact. Keep dry.' },
-  { id:34, name:'Malachite Cuff',               category:'Bracelets & Cuffs', price:5400, img:'sS2ozEUcIM.jpg',    badge:'',           stock:7,  desc:'Forest-green malachite panel in a gold brass frame. The power of stone, the elegance of metal.', material:'Malachite, brass', care:'Avoid water. Handle gently.' },
-  { id:35, name:'Fluid Brass Cuff',             category:'Bracelets & Cuffs', price:3200, img:'x3WJVZeILF.jpg',    badge:'',           stock:9,  desc:'A serpentine brass form that wraps the wrist like water. Effortless movement, solid presence.', material:'Brass', care:'May patina over time.' },
-  { id:36, name:'Kenya Flag Beaded Cuff',       category:'Bracelets & Cuffs', price:3800, img:'ZtZrWf6XVk.jpg',    badge:'new',        stock:8,  desc:'Wide beaded cuff in the colours of the Kenyan flag — a declaration of origin on your wrist.', material:'Glass seed beads, canvas', care:'Keep dry. Do not bend.' },
-  { id:37, name:'Silver Geometric Lattice Cuff',category:'Bracelets & Cuffs', price:7400, img:'2qIqXDZsXk.jpg',    badge:'bestseller', stock:4,  desc:'Wide silver cuff in an interlocking geometric lattice. Architecture on your arm. Sold as a pair.', material:'Silver-plated brass', care:'Store in pouch. Polish with silver cloth.' },
-  { id:38, name:'Gold Ribbed Wide Cuff',        category:'Bracelets & Cuffs', price:6800, img:'W5cRANjRsc.jpg',    badge:'',           stock:5,  desc:'Chunky ribbed gold cuff — deeply grooved and mirrored. Statement luxury at its most refined.', material:'Gold-plated brass', care:'Wipe clean. Store in pouch.' },
-  { id:81, name:'Red Silver Bead Bracelet',     category:'Bracelets & Cuffs', price:1800, img:'2ummPqAr4j.jpg',    badge:'',           stock:20, desc:'Slim red, silver and white seed beads on elastic — stacked or singular, always perfect.', material:'Mixed seed beads, elastic', care:'Keep dry.' },
-  { id:82, name:'Minimal Gold Arc Cuffs',       category:'Bracelets & Cuffs', price:4600, img:'5ab0byK3yn.jpg',    badge:'new',        stock:8,  desc:'Two rounded open cuffs in matte gold — one for each wrist. Architectural simplicity as intention.', material:'Gold-plated brass', care:'Store flat.' },
-  { id:83, name:'Rainbow Stretch Bead Stack',   category:'Bracelets & Cuffs', price:2200, img:'6zEcxQjAzV.jpg',    badge:'',           stock:18, desc:'A generous stack of multicolour mixed-bead stretch bracelets. Colour as autobiography.', material:'Mixed glass beads, elastic', care:'Keep dry.' },
-  { id:84, name:'Flower Enamel Charm Bracelet', category:'Bracelets & Cuffs', price:4800, img:'8neQ4k4hzR.jpg',    badge:'new',        stock:7,  desc:'Gold botanical chain with multi-enamel flower charms in pink, purple, teal and amber. A garden on your wrist.', material:'Gold-plated brass, enamel', care:'Avoid water. Handle with care.' },
-  { id:85, name:'Faceted Diamond Cuff',         category:'Bracelets & Cuffs', price:7200, img:'I47UAEK5b5.jpg',    badge:'bestseller', stock:4,  desc:'Wide gold cuff with faceted geometric diamond surface. Light breaks across it like a cut stone.', material:'Gold-plated brass', care:'Wipe clean. Store in pouch.' },
-  { id:86, name:'Pearl + Onyx Bead Bracelet',   category:'Bracelets & Cuffs', price:2600, img:'KdsThmcSRd.jpg',    badge:'new',        stock:11, desc:'White pearls and burnt orange cube beads. The pearl and the earth. Softness and substance.', material:'Freshwater pearls, onyx cubes', care:'Keep dry.' },
-  { id:87, name:'Navy Enamel Gold Cuff',        category:'Bracelets & Cuffs', price:6400, img:'Raxr65DJYx.jpg',    badge:'',           stock:5,  desc:'Deep navy wood-grain enamel cuff with a diagonal gold stripe. The deep sea, the golden shore.', material:'Enamel, gold-plated brass', care:'Avoid impact. Keep dry.' },
-  { id:88, name:'Teal Crystal Stretch Bracelet',category:'Bracelets & Cuffs', price:2400, img:'TF0OQ0XN89.jpg',   badge:'',           stock:13, desc:'Faceted teal crystal bead bracelet — light moves through it like water. Calm and luminous.', material:'Faceted crystal beads, elastic', care:'Keep dry. Handle gently.' },
-  { id:89, name:'Africa Continent Armband',     category:'Bracelets & Cuffs', price:5600, img:'MhHpLXh00b.jpg',    badge:'bestseller', stock:6,  desc:'Hammered gold Africa map mounted on a wide brass double-bar cuff worn on the upper arm. Wear your origin.', material:'Hammered brass', care:'Store in pouch.' },
-  { id:90, name:'Red Enamel Wide Cuff',         category:'Bracelets & Cuffs', price:5800, img:'N0kRXWi6ls.jpg',    badge:'new',        stock:4,  desc:'Bold crimson red enamel cuff with gold stripe divisions. The colour of ceremony, the weight of royalty.', material:'Enamel on brass', care:'Avoid impact. Keep dry.' },
-  { id:91, name:'Trio Brass Bangles',           category:'Bracelets & Cuffs', price:3200, img:'Nij5PDxoHD.jpg',    badge:'',           stock:10, desc:'Three stacked thin hammered brass bangles. Worn together, they speak. Worn alone, they whisper.', material:'Hammered brass', care:'May patina. Store stacked.' },
-  { id:92, name:'Kenya Stripe Bracelet',        category:'Bracelets & Cuffs', price:1900, img:'Ol5mMShtJV.jpg',    badge:'new',        stock:16, desc:'Beaded stretch bracelet in Kenya flag colours — black, red, green, white. Home is where you wear it.', material:'Seed beads, elastic', care:'Keep dry.' },
-  { id:93, name:'Ivory Marquise Cuff',          category:'Bracelets & Cuffs', price:4800, img:'QUueKB2BUd.jpg',    badge:'',           stock:7,  desc:'Ivory enamel leaf-shape mounted on a slim gold wire cuff. Like a flower petal that decided to be power.', material:'Enamel, gold wire', care:'Store flat. Avoid bending.' },
-  { id:94, name:'Geometric Triangle Cuff',      category:'Bracelets & Cuffs', price:4200, img:'WKB0ovrRuV.jpg',    badge:'new',        stock:9,  desc:'Open fan of brass triangles hinged to a clean cuff bar. Sacred geometry. Architectural jewellery.', material:'Brass', care:'Store flat. Handle with care.' },
-  { id:95, name:'Pearl & Bar Cuff Set',         category:'Bracelets & Cuffs', price:9200, img:'YAgGQFgAt9.jpg',    badge:'bestseller', stock:3,  desc:'Two statement cuffs: a striped gold bar cuff and a pearl-cluster bubble cuff. Wear together. Own the room.', material:'Gold-plated brass, freshwater pearls', care:'Store in cloth pouches separately.' },
-  { id:96, name:'Spiked Gold Wide Cuff',        category:'Bracelets & Cuffs', price:7600, img:'Z8p91AGoCS.jpg',    badge:'new',        stock:4,  desc:'Bold gold wide cuff with spiked architectural ridges. Sold as a pair. The warrior look, refined.', material:'Gold-plated brass', care:'Wipe clean. Store in pouch.' },
-  { id:97, name:'Four Stacked Bangles',         category:'Bracelets & Cuffs', price:3600, img:'aNLsGyrGjE.jpg',    badge:'',           stock:12, desc:'Four thin stacking brass bangles — worn together as one unit, or gifted one at a time.', material:'Brass', care:'May patina over time.' },
-  { id:98, name:'Tri-Colour Bead Bracelet',     category:'Bracelets & Cuffs', price:1800, img:'aPoINLpKfe.jpg',    badge:'',           stock:22, desc:'Blue, orange and white seed beads on a slim elastic — clean, graphic, modern.', material:'Seed beads, elastic', care:'Keep dry.' },
-  { id:99, name:'Maasai Warrior Armband',       category:'Bracelets & Cuffs', price:5200, img:'DnJwhGgKWM-387617.jpg', badge:'',     stock:6,  desc:'Wide Maasai beaded armband in bold pattern. Warrior adornment as contemporary style.', material:'Glass seed beads, canvas', care:'Keep dry. Do not bend.' },
+  { id:24, name:'Wire Bundle Cuff',             category:'Bracelets & Cuffs', price:780, img:'official/0031_jwb-1.jpg', badge:'bestseller', stock:5,  desc:'Forty brass wires bound at both ends into one wide open cuff. It flexes to the wrist and holds the shape it is given.', material:'Hand-drawn brass wire', care:'Store flat. Wipe with a dry cloth.' },
+  { id:25, name:'Ebony Oval Wire Cuff',         category:'Bracelets & Cuffs', price:650, img:'official/0032_jwb-2.jpg', badge:'new',        stock:6,  desc:'An angular brass wire frame carrying a large polished black oval. Architecture on the wrist — nothing else needed.', material:'Brass wire, polished horn', care:'Keep the horn dry. Store flat.' },
+  { id:26, name:'Maasai Medallion Cuff',        category:'Bracelets & Cuffs', price:600, img:'official/0033_jwb-3.jpg', badge:'bestseller', stock:7,  desc:'A hand-beaded Maasai medallion set into an open brass cuff. Every colour in that spiral carries meaning — this is not decoration, it is language.', material:'Brass, hand-beaded glass seed beads', care:'Keep dry. Do not submerge the beadwork.' },
+  { id:27, name:'Hammered Disc Cuff',           category:'Bracelets & Cuffs', price:560, img:'official/0034_jwb-4.jpg', badge:'',           stock:9,  desc:'A large hand-hammered brass disc riding a square-shouldered cuff. The dimpled surface is made by hammer, one strike at a time.', material:'Hand-hammered brass', care:'Polish with a brass cloth.' },
+  { id:28, name:'Triple Cowrie Wire Cuff',      category:'Bracelets & Cuffs', price:520, img:'official/0035_jwb-5.jpg', badge:'',           stock:10, desc:'Three cast brass cowrie shells sitting in a row across a fine open wire cuff. Light enough to forget you have it on.', material:'Brass wire, cast brass', care:'Wipe clean. Store flat.' },
+  { id:29, name:'Bone Marquise Cuff',           category:'Bracelets & Cuffs', price:630, img:'official/0036_jwb-6.jpg', imgs:['official/0036_jwb-6.jpg','official/0037_jwb-7.jpg','official/0038_jwb-8.jpg'], badge:'new',        stock:6,  desc:'A long ivory-white marquise set lengthwise along a slim brass cuff. It reads as one stroke of white across the wrist.', material:'Brass, bleached bone inlay', care:'Keep dry. Store flat.' },
+  { id:30, name:'Twin Cowrie Bangle',           category:'Bracelets & Cuffs', price:460, img:'official/0039_jwb-9.jpg', imgs:['official/0039_jwb-9.jpg','official/0040_jwb-10.jpg'], badge:'bestseller', stock:11, desc:'An open brass bangle that closes with two cowries facing each other — one cast in brass, one the real shell, bezel-set.', material:'Brass, natural cowrie shell', care:'Keep dry. Do not over-flex.' },
+  { id:31, name:'Brass Bangle — Pair',          category:'Bracelets & Cuffs', price:490, img:'official/0013_jwbb-01.jpg', badge:'',           stock:12, desc:'Two smooth open brass bangles, sold together. Worn as a pair on one wrist, they knock softly against each other all day.', material:'Solid brass', care:'Polish with a brass cloth.' },
+  { id:32, name:'Smooth Brass Bangle',          category:'Bracelets & Cuffs', price:270, img:'official/0041_jwbb-1.jpg', badge:'',           stock:24, desc:'One solid brass bangle, tapered at the ends, polished smooth. The foundation piece — start here, stack later.', material:'Solid brass', care:'Polish with a brass cloth.' },
+  { id:33, name:'Hammered Brass Bangle',        category:'Bracelets & Cuffs', price:300, img:'official/0042_jwbb-2.jpg', badge:'',           stock:20, desc:'The same open bangle, worked over with a hammer until the surface carries the mark of every strike. Made to be stacked.', material:'Hand-hammered brass', care:'Polish with a brass cloth.' },
+  { id:34, name:'Faceted Hammered Bangle',      category:'Bracelets & Cuffs', price:330, img:'official/0043_layer21.jpg', imgs:['official/0043_layer21.jpg','official/0044_jwbb-2.jpg'], badge:'new',        stock:16, desc:'A closed brass bangle hammered into soft facets, so it catches light differently from every angle. Slides on, stays on.', material:'Hand-hammered brass', care:'Polish with a brass cloth.' },
+  { id:35, name:'Copper Mesh Wrap Cuff',        category:'Bracelets & Cuffs', price:400, img:'official/0045_jwbb-3.jpg', badge:'',           stock:13, desc:'A flat copper cuff crossed by a hand-woven copper mesh wrap. Copper warms to the skin and darkens with wear — it becomes yours.', material:'Solid copper', care:'Polish with a copper cloth to brighten. Keep dry.' },
+  { id:36, name:'Copper Coil Cuff',             category:'Bracelets & Cuffs', price:430, img:'official/0046_jwbb-4.jpg', badge:'new',        stock:9,  desc:'One continuous copper wire coiled around a hidden core, end to end. Flexible, weighty, and entirely hand-wound.', material:'Hand-coiled copper wire', care:'Keep dry. Polish to brighten.' },
+  { id:37, name:'Copper Plait Cuff',            category:'Bracelets & Cuffs', price:440, img:'official/0047_jwbb-5.jpg', badge:'bestseller', stock:8,  desc:'Copper wire plaited like hair into a thick open cuff. A basketry technique, worked in metal.', material:'Hand-plaited copper wire', care:'Keep dry. Polish to brighten.' },
+  { id:38, name:'Copper Link Bracelet',         category:'Bracelets & Cuffs', price:370, img:'official/0048_jwbb-6.jpg', badge:'',           stock:14, desc:'Solid copper links on a fold-over clasp, brushed to a soft matte. Sits flat and moves with the wrist.', material:'Solid copper', care:'Keep dry. Polish to brighten.' },
+  { id:39, name:'Copper Magnet Link Bracelet',  category:'Bracelets & Cuffs', price:420, img:'official/0049_jwbb-7.jpg', badge:'',           stock:11, desc:'A copper link bracelet with magnets set into each panel — worn across East Africa for joint comfort, and cut here in a slimmer profile.', material:'Solid copper, neodymium magnets', care:'Keep dry. Not for anyone with a pacemaker.' },
+  { id:40, name:'Copper Panel Link Bracelet',   category:'Bracelets & Cuffs', price:430, img:'official/0050_jwbb-8.jpg', badge:'',           stock:10, desc:'The widest of the copper links — broad brushed panels, magnets seated at the centre, fold-over clasp.', material:'Solid copper, neodymium magnets', care:'Keep dry. Not for anyone with a pacemaker.' },
 
   /* ── RINGS ─────────────────────────────────────────────── */
-  { id:39, name:'Pharaoh Triangle Ring',        category:'Rings', price:1800, img:'ZtU0Him9RZ.jpg',         badge:'',           stock:20, desc:'Three interlocking triangles in raw brass. Geometry borrowed from pyramid builders.', material:'Raw brass', care:'May patina over time.' },
-  { id:40, name:'Luna Half-Moon Ring',          category:'Rings', price:2200, img:'CjkF1TE4YI.jpg',         badge:'',           stock:15, desc:'A bisected black onyx circle in a clean brass setting. Something of the night in your hand.', material:'Black onyx, brass setting', care:'Avoid impact.' },
-  { id:41, name:'Grid Brass Ring',              category:'Rings', price:1600, img:'PjhYXYrrbV.jpg',         badge:'new',        stock:18, desc:'A flat brass grid — architectural and deliberate. Stack it or let it stand alone.', material:'Raw brass', care:'May patina. Natural finish.' },
-  { id:42, name:'Chevron Brass Ring',           category:'Rings', price:1900, img:'nuaNGznNhT.jpg',         badge:'bestseller', stock:12, desc:'Wide hammered chevron in brass — a ring that commands space.', material:'Hammered brass', care:'Wipe with dry cloth.' },
-  { id:43, name:'Tortoise Bar Ring',            category:'Rings', price:2400, img:'mzyj87mMyl.jpg',         badge:'new',        stock:10, desc:'A flat rectangular bar inlaid with warm tortoiseshell resin. Joy made metal.', material:'Brass, resin inlay', care:'Avoid water. Store flat.' },
-  { id:44, name:'Organic Flow Ring',            category:'Rings', price:2100, img:'QqZ3JKJIeU.jpg',         badge:'',           stock:14, desc:'Raw organic form in aged brass — no perfect edges, no apologies. Nature as jewellery.', material:'Aged raw brass', care:'May patina. That is the design.' },
-  { id:100,name:'Gold Dome Double Ring',        category:'Rings', price:2600, img:'B1fnxbPApf.jpg',         badge:'new',        stock:11, desc:'Two smooth gold dome rings worn on adjacent fingers — paired, intentional, undeniable.', material:'Gold-plated brass', care:'Store in pouch.' },
-  { id:101,name:'Double Loop Ring',             category:'Rings', price:2200, img:'KsqBWfDq3t.jpg',         badge:'',           stock:16, desc:'Two interlocking gold circles — infinity worn on one finger. Simple. Eternal.', material:'Gold-plated brass', care:'Store in pouch.' },
-  { id:102,name:'Large Hammered Disc Ring',     category:'Rings', price:3200, img:'LKpufr5i5k.jpg',         badge:'bestseller', stock:8,  desc:'An oversized hammered gold oval disc ring. Maximum presence, zero effort. The ring of a woman who knows.', material:'Hammered brass', care:'Wipe clean.' },
-  { id:103,name:'Open Circle Ring',             category:'Rings', price:1800, img:'R76WAvlq48.jpg',         badge:'',           stock:19, desc:'A simple hammered open oval. Gaps are intentional. Negative space as design.', material:'Hammered brass', care:'May patina.' },
-
-  /* ── STATEMENT SETS ─────────────────────────────────────── */
-  { id:45, name:'Adinkra Royal Brass Set',      category:'Statement Sets', price:14500, img:'DXaBt7UhdR.jpg',    badge:'featured',   stock:3,  desc:'The full court: earrings, necklace, cuff, and ring cast in hammered brass. Each piece carries an Adinkra symbol.', material:'Hammered brass', care:'Store in cloth pouch. Polish with brass cloth.' },
-  { id:46, name:'Hammered Brass Collection',    category:'Statement Sets', price:18500, img:'hMTIq4AyuP.jpg',    badge:'new',        stock:2,  desc:'Our most complete expression: hammered choker, drop earrings, wide cuff and statement ring. Signed by its maker.', material:'Hammered brass', care:'Store in cloth pouch. Polish with brass cloth.' },
-  { id:47, name:'Crimson Earth Set',            category:'Statement Sets', price:7600,  img:'ARBfSZSKte-898416.jpg', badge:'',      stock:9,  desc:'Necklace and earring set in double-strand red coral. Earth-toned and elemental.', material:'Natural coral chips, brass hooks', care:'Avoid water. Store wrapped.' },
-  { id:104,name:'Brass Sun Disc Full Set',      category:'Statement Sets', price:16500, img:'4AvVNDUK3Z.jpg',    badge:'bestseller', stock:3,  desc:'Four-piece set: hammered disc earrings, arc necklace, bar cuff and matching ring. Worn by the woman who arrived.', material:'Hammered brass', care:'Store in cloth pouch. Polish with brass cloth.' },
-  { id:105,name:'Ivory & Brass Angular Set',    category:'Statement Sets', price:12800, img:'7LIPenpbBb.jpg',    badge:'new',        stock:4,  desc:'Ivory enamel and gold wire in perfect geometric angles — earrings, choker, cuff, and ring. Restraint as power.', material:'Brass, ivory enamel', care:'Keep dry. Store in pouch.' },
-  { id:106,name:'Wire Circle Full Set',         category:'Statement Sets', price:13500, img:'G049dwFboz.jpg',    badge:'',           stock:3,  desc:'Matching brass wire circle earrings, multi-strand wire choker, figure-8 ring and wire cuff. Minimal. Complete.', material:'Brass wire', care:'Store flat in pouch.' },
-  { id:107,name:'Red Blue Enamel Set',          category:'Statement Sets', price:9800,  img:'J3WyvO0epZ.jpg',   badge:'new',        stock:5,  desc:'Royal red and electric blue square enamel panels set in gold — necklace and bracelet. Colour blocked royalty.', material:'Enamel, gold-plated brass', care:'Avoid impact. Keep dry.' },
-  { id:108,name:'Brass Fan Architecture Set',   category:'Statement Sets', price:15600, img:'Jvgi1KldIM.jpg',   badge:'bestseller', stock:2,  desc:'Geometric fan earrings, fan pendant choker, and fan cuff — one motif, total dominance. Limited.', material:'Brass', care:'Store in cloth pouch. Handle carefully.' },
-  { id:109,name:'Maasai Fire & Cuff Set',       category:'Statement Sets', price:8800,  img:'MdA5umY8wk.jpg',   badge:'',           stock:6,  desc:'Orange and black Maasai beaded fringe necklace with matching wide woven cuff. Energy and fire.', material:'Glass seed beads, canvas', care:'Keep dry. Store flat.' },
-  { id:110,name:'Spiral Orbit Full Set',        category:'Statement Sets', price:14200, img:'PJ9hg2ZOJm.jpg',   badge:'new',        stock:3,  desc:'Concentric circle earrings, orbit pendant choker, and spiral cuff — all in brushed brass. Three pieces. One universe.', material:'Brushed brass', care:'Store in cloth pouch. Polish with brass cloth.' },
-  { id:111,name:'Coin Disc & Waist Set',        category:'Statement Sets', price:11400, img:'Pg1CULHhvl.jpg',   badge:'bestseller', stock:4,  desc:'Black beaded coin disc necklace with matching body waist chain. Worn from neck to hip — the whole story.', material:'Glass seed beads, wire, chain', care:'Keep dry. Store flat.' },
-  { id:112,name:'Africa Circle Full Set',       category:'Statement Sets', price:17500, img:'XFtY9zIjRm.jpg',   badge:'new',        stock:2,  desc:'Africa continent circle in: earrings, wire choker pendant, double cuff and ring. Your origin, complete.', material:'Brass, gold wire', care:'Store in cloth pouch. Polish with brass cloth.' },
-
-  /* ── ANKLETS ────────────────────────────────────────────── */
-  { id:48, name:'Orange Beaded Anklets',        category:'Anklets', price:1400, img:'NWLYyJqvW9.jpg',         badge:'bestseller', stock:25, desc:'Double-strand orange seed bead anklets. Bright, warm, unmistakably African. Worn in pairs.', material:'Seed beads, elastic cord', care:'Keep dry.' },
-  { id:49, name:'Sky Blue Anklet',              category:'Anklets', price:1200, img:'lyBC3OscxI.jpg',         badge:'new',        stock:30, desc:'A single strand of sky-blue seed beads — barely there, completely intentional.', material:'Seed beads, elastic cord', care:'Keep dry.' },
-  { id:50, name:'Gold Body Chain',              category:'Anklets', price:2800, img:'uZgzD91Z8p.jpg',         badge:'',           stock:11, desc:'Double-strand gold body chain worn at the waist. An ancestral tradition of body adornment as declaration.', material:'Gold-plated chain', care:'Avoid moisture. Store flat.' },
-  { id:51, name:'Teal Seed Bead Waist Chain',   category:'Anklets', price:2200, img:'aELZs14lV6.jpg',         badge:'new',        stock:8,  desc:'Dual-strand teal and gold seed bead waist chain. Body adornment as heritage. Every movement a song.', material:'Seed beads, elastic cord', care:'Keep dry. Store flat.' },
-  { id:113,name:'Gold Bead Minimal Anklet',     category:'Anklets', price:1100, img:'1e1O9jv41w.jpg',         badge:'',           stock:35, desc:'Slim single strand of gold seed beads — the most minimal thing we make. Intentional. Ancestral.', material:'Gold seed beads, elastic', care:'Keep dry.' },
-  { id:114,name:'Black Gold Double Anklet',     category:'Anklets', price:1600, img:'I2qLifRrWU.jpg',         badge:'bestseller', stock:22, desc:'Black and gold seed bead anklets worn as a pair on both feet. A practice with roots.', material:'Seed beads, elastic cord', care:'Keep dry.' },
-  { id:115,name:'Cornflower Blue Anklet',       category:'Anklets', price:1100, img:'S2q61Po3Kh.jpg',         badge:'new',        stock:28, desc:'Cornflower blue seed bead anklet with three gold accent beads. Light. Considered. Beautiful.', material:'Seed beads, elastic', care:'Keep dry.' },
-  { id:116,name:'Amber Gold Seed Anklet',       category:'Anklets', price:1100, img:'YbQX7NGPq8.jpg',         badge:'',           stock:26, desc:'Warm amber and gold seed bead anklet. Honey light at the ankle.', material:'Seed beads, elastic', care:'Keep dry.' },
-  { id:117,name:'Gold Amber Waist Chain',       category:'Anklets', price:2600, img:'L0Oa0QvazK.jpg',         badge:'new',        stock:9,  desc:'Fine double-strand amber and gold waist seed bead chain. Whisper-thin, heritage-deep.', material:'Seed beads, elastic', care:'Keep dry. Store flat.' },
+  { id:41, name:'Maasai Medallion Ring',        category:'Rings', price:350, img:'official/0051_jwr-1.jpg', badge:'bestseller', stock:12, desc:'A hand-beaded Maasai spiral set into a deep brass bezel on an adjustable band. The cuff’s medallion, scaled to the finger.', material:'Brass, hand-beaded glass seed beads', care:'Keep dry. Do not submerge the beadwork.' },
+  { id:42, name:'Bleached Disc Ring',           category:'Rings', price:370, img:'official/0052_jwr-2.jpg', badge:'new',        stock:8,  desc:'An oversized carved disc, bleached to bone white, on an adjustable brass band. It covers the knuckle and answers no questions.', material:'Carved bone, brass band', care:'Keep dry. Handle with care.' },
+  { id:43, name:'Hammered Disc Ring',           category:'Rings', price:370, img:'official/0053_jwr-3.jpg', badge:'',           stock:10, desc:'The same oversized disc in hand-hammered brass, its surface pitted and gold. Worn on the index finger, always.', material:'Hand-hammered brass', care:'Polish with a brass cloth.' },
+  { id:44, name:'Double Spiral Ring',           category:'Rings', price:320, img:'official/0054_jwr-4.jpg', imgs:['official/0054_jwr-4.jpg','official/0055_jwr-5.jpg'], badge:'bestseller', stock:15, desc:'Two brass spirals coiled from a single wire, sitting side by side across the finger. No beginning, no end — the oldest symbol we work in.', material:'Coiled brass wire', care:'Wipe clean. Do not unwind.' },
+  { id:45, name:'Cowrie Halo Ring',             category:'Rings', price:290, img:'official/0056_jwr-6.jpg', badge:'',           stock:18, desc:'A cast brass cowrie held inside an open brass halo on an adjustable band. Light, flat, and quietly unusual.', material:'Cast brass', care:'Wipe clean.' },
+  { id:46, name:'Cowrie Orbit Ring',            category:'Rings', price:290, img:'official/0057_jwr-7.jpg', imgs:['official/0057_jwr-7.jpg','official/0058_jwr-8.jpg'], badge:'',           stock:17, desc:'The cowrie set high inside its brass orbit, polished bright. Stack it with the Double Spiral and stop there.', material:'Cast brass', care:'Wipe clean.' },
+  { id:47, name:'Triple Cowrie Ring',           category:'Rings', price:420, img:'official/0059_jwr-9.jpg', badge:'new',        stock:7,  desc:'Three real cowrie shells bezel-set in a row so the ring spans two knuckles. A statement made in shell, not stone.', material:'Natural cowrie shells, brass', care:'Keep dry. Handle gently.' },
+  { id:48, name:'Cowrie Bloom Ring',            category:'Rings', price:400, img:'official/0060_jwr-10.jpg', badge:'bestseller', stock:9,  desc:'Eight cowrie shells wire-bound into a flower on a twisted brass band — the Bloom Hoops, made for the hand.', material:'Brass wire, natural cowrie shells', care:'Keep dry. Handle gently.' },
 ];
 
 /* ── CURRENCY ───────────────────────────────────────── */
-const FX = { KSh:1, USD:0.0077, GBP:0.0061, EUR:0.0071 };
-const SYM = { KSh:'KSh ', USD:'$', GBP:'£', EUR:'€' };
-let currency = 'KSh';
+const FX = { ZAR:1, USD:0.054, GBP:0.042, EUR:0.050 };
+const SYM = { ZAR:'R ', USD:'$', GBP:'£', EUR:'€' };
+let currency = 'ZAR';
 
-function fmt(kshPrice) {
-  const val = kshPrice * FX[currency];
+function fmt(basePrice) {
+  const val = basePrice * FX[currency];
   const sym = SYM[currency];
-  return currency === 'KSh'
+  return currency === 'ZAR'
     ? sym + val.toLocaleString()
     : sym + val.toFixed(2);
 }
 
 function changeCurrency(val) {
   currency = val;
-  document.querySelectorAll('[data-ksh]').forEach(el => {
-    const raw = parseInt(el.dataset.ksh);
+  document.querySelectorAll('[data-price]').forEach(el => {
+    const raw = parseInt(el.dataset.price);
     el.textContent = fmt(raw);
   });
   renderCart(); renderWishlist();
@@ -4463,13 +4412,13 @@ function renderCart() {
           </div>
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
-          <span class="cart-item-price" data-ksh="${lineTotal}">${fmt(lineTotal)}</span>
+          <span class="cart-item-price" data-price="${lineTotal}">${fmt(lineTotal)}</span>
           <button class="cart-item-remove" onclick="removeFromCart(${p.id})" aria-label="Remove">×</button>
         </div>
       </div>`;
   });
   container.innerHTML = html;
-  subtotalEl.dataset.ksh = total;
+  subtotalEl.dataset.price = total;
   subtotalEl.textContent = fmt(total);
 }
 
@@ -4501,7 +4450,7 @@ function renderWishlist() {
         <img src="./jewelry/${p.img}" alt="${p.name}" />
         <div>
           <div class="wishlist-item-name">${p.name}</div>
-          <div class="wishlist-item-price" data-ksh="${p.price}">${fmt(p.price)}</div>
+          <div class="wishlist-item-price" data-price="${p.price}">${fmt(p.price)}</div>
         </div>
         <button class="wishlist-add-btn" onclick="addToCart(${p.id});toggleWishlist()">Add</button>
       </div>`;
@@ -4555,10 +4504,11 @@ function openQuickView(id) {
   qvProductId = id; qvQty = 1;
   document.getElementById('qvImg').src = './jewelry/' + p.img;
   document.getElementById('qvImg').alt = p.name;
+  renderQvThumbs(p);
   document.getElementById('qvCategory').textContent = p.category;
   document.getElementById('qvName').textContent = p.name;
   document.getElementById('qvPrice').textContent = fmt(p.price);
-  document.getElementById('qvPrice').dataset.ksh = p.price;
+  document.getElementById('qvPrice').dataset.price = p.price;
   document.getElementById('qvDesc').textContent = p.desc;
   document.getElementById('qvMeta').innerHTML =
     `<span><strong>Material:</strong> ${p.material}</span>
@@ -4569,6 +4519,25 @@ function openQuickView(id) {
   wb.classList.toggle('wished', wishlist.includes(id));
   document.getElementById('quickViewOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+}
+
+function renderQvThumbs(p) {
+  const strip = document.getElementById('qvThumbs');
+  strip.innerHTML = '';
+  const shots = p.imgs || [];
+  if (shots.length < 2) return;
+  shots.forEach(function(file, i) {
+    const t = document.createElement('img');
+    t.className = 'modal-thumb' + (i === 0 ? ' active' : '');
+    t.src = './jewelry/' + file;
+    t.alt = p.name + ' — view ' + (i + 1);
+    t.onclick = function() {
+      document.getElementById('qvImg').src = './jewelry/' + file;
+      strip.querySelectorAll('.modal-thumb').forEach(function(o){ o.classList.remove('active'); });
+      t.classList.add('active');
+    };
+    strip.appendChild(t);
+  });
 }
 
 function closeQuickView(e) {
@@ -4607,7 +4576,7 @@ function injectCardControls() {
     const p = PRODUCTS.find(x => x.name === name);
     if (!p) return;
     card.dataset.pid = p.id;
-    priceEl.dataset.ksh = p.price;
+    priceEl.dataset.price = p.price;
     // stock badge
     if (p.badge) {
       const b = document.createElement('div');
@@ -4702,7 +4671,6 @@ const CAT_SLUGS = {
   'Bracelets & Cuffs': 'Bracelets & Cuffs',
   'Rings':             'Rings',
   'Statement Sets':    'Statement Sets',
-  'Anklets':           'Anklets',
 };
 
 function openCatPage(catName) {
@@ -4780,7 +4748,7 @@ function renderCatProducts() {
       '<div class="cat-product-info">' +
         '<div class="cat-product-cat">' + p.category + '</div>' +
         '<div class="cat-product-name">' + p.name + '</div>' +
-        '<div class="cat-product-price" data-ksh="' + p.price + '">' + fmt(p.price) + '</div>' +
+        '<div class="cat-product-price" data-price="' + p.price + '">' + fmt(p.price) + '</div>' +
       '</div>' +
     '</div>';
   });
@@ -4896,14 +4864,14 @@ function renderChSummary(containerId) {
       '<div class="checkout-item-price">' + fmt(p.price * item.qty) + '</div>' +
       '</div>';
   });
-  const shipping = subtotal >= 8000 ? 0 : 350;
+  const shipping = subtotal >= 1200 ? 0 : 50;
   const total = subtotal + shipping;
   el.innerHTML = '<p class="checkout-section-title">Order Summary</p>' +
     '<div class="checkout-items">' + itemsHtml + '</div>' +
     '<div class="checkout-totals">' +
-      '<div class="checkout-total-row"><span>Subtotal</span><span data-ksh="' + subtotal + '">' + fmt(subtotal) + '</span></div>' +
+      '<div class="checkout-total-row"><span>Subtotal</span><span data-price="' + subtotal + '">' + fmt(subtotal) + '</span></div>' +
       '<div class="checkout-total-row"><span>Shipping</span><span>' + (shipping ? fmt(shipping) : 'Free') + '</span></div>' +
-      '<div class="checkout-total-row grand"><span>Total</span><span data-ksh="' + total + '">' + fmt(total) + '</span></div>' +
+      '<div class="checkout-total-row grand"><span>Total</span><span data-price="' + total + '">' + fmt(total) + '</span></div>' +
     '</div>';
 }
 
@@ -4961,7 +4929,34 @@ function clearCart() {
 injectCardControls();
 updateBadges();
 renderCart();
+
+/* ── CONCIERGE BRIDGE ─────────────────────────────────────────
+   PRODUCTS / qvProductId / currentCategory are declared with
+   const & let, so they never land on window. This is the single
+   contract the concierge reads the store through — getters, so
+   live state stays live. Nothing is copied or duplicated.
+────────────────────────────────────────────────────────────── */
+window.ZKSite = {
+  get products()      { return PRODUCTS; },
+  get quickViewId()   { return qvProductId; },
+  get category()      { return currentCategory; },
+  get currency()      { return currency; },
+  fmt:           fmt,
+  addToCart:     addToCart,
+  openQuickView: openQuickView,
+  closeQuickView:closeQuickView,
+  toggleCart:    toggleCart
+};
 </script>
+
+
+<!-- ════════════════════════════════════════
+     JEWELLERY CONCIERGE
+     Data -> brain -> UI. Load order matters.
+════════════════════════════════════════ -->
+<script src="./concierge/concierge-data.js"></script>
+<script src="./concierge/concierge-brain.js"></script>
+<script src="./concierge/concierge.js"></script>
 
 </body>
 </html>
